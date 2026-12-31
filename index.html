@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#173a8f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Istanbul"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Istanbul, pas à pas</title>
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<div id="map" aria-label="Carte"></div>
+<div id="fab">
+ <button id="b3d" aria-label="Basculer la vue 3D" aria-pressed="true">3D</button>
+ <button id="bloc" aria-label="Me localiser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+<section id="sheet" data-h="half"><button id="grip" aria-label="Agrandir ou réduire le panneau"><i></i></button><div id="view" tabindex="-1"></div></section>
+<nav id="tabs"></nav>
+
+<div id="nav" hidden>
+ <div id="nb"><span id="nico"></span><div><b id="nd"></b><p id="nt"></p><small id="nl"></small></div></div>
+ <div id="nn"></div>
+ <div id="nf"><div id="nstat"></div>
+  <div id="nbtn"><button data-n="stop" class="stop">Arrêter</button><button data-n="cam">Caméra</button><button data-n="street">Vraie rue</button><button data-n="voice" id="nvoice">Voix</button><button data-n="center">Recentrer</button></div></div>
+</div>
+
+<div id="cam" hidden><video id="vid" playsinline muted autoplay></video><canvas id="arc"></canvas>
+ <div id="ct"><b id="cd"></b><p id="ci"></p></div><div id="cw"></div>
+ <button id="cx">Fermer la caméra</button></div>
+<div id="dlg" hidden role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Cette application a besoin de JavaScript.</noscript>
+<script src="lib/maplibre-gl.js"></script><script src="nav.js"></script><script src="app.js"></script>
+</body></html>
