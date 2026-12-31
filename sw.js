@@ -1,4 +1,4 @@
-const V='ist-1',SHELL=['./','index.html','style.css','app.js','nav.js','d.bin','poi.json','lines.json','lib/maplibre-gl.js','lib/maplibre-gl.css','icon-192.png','icon-180.png'];
+const V='ist-2',SHELL=['./','index.html','style.css','app.js','nav.js','transit.js','transit.json','d.bin','poi.json','lines.json','lib/maplibre-gl.js','lib/maplibre-gl.css','icon-192.png','icon-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=='tuiles').map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
