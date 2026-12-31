@@ -31,7 +31,7 @@ function fromOSRM(r){const c=r.geometry.coordinates.map(x=>[x[1],x[0]]),st=[];fo
  return{c,st,d:Math.round(r.distance)}}
 /* vitesse prudente : 4 km/h, plus la montée */
 const minutes=r=>Math.max(1,Math.round(r.d/67+(r.up||0)/10));
-async function itineraire(a,b){const u=`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a[1].toFixed(5)},${a[0].toFixed(5)};${b[1].toFixed(5)},${b[0].toFixed(5)}?steps=true&geometries=geojson&overview=full&alternatives=2`;
+async function itineraire(a,b,v=[]){const u=`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a[1].toFixed(5)},${a[0].toFixed(5)};${v.map(x=>x[1]+','+x[0]+';').join('')}${b[1].toFixed(5)},${b[0].toFixed(5)}?steps=true&geometries=geojson&overview=full${v.length?'&waypoints=0;'+(v.length+1):'&alternatives=2'}`;
  const q=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!q.ok)throw Error('réseau');const j=await q.json();if(j.code!=='Ok')throw Error('aucun chemin');
  const R=j.routes.map(fromOSRM);for(const r of R){try{Object.assign(r,await Relief.profil(r.c,G.cum(r.c)))}catch(e){}}
  R.sort((x,y)=>(x.d+(x.up||0)*14+(x.max>10?120:0))-(y.d+(y.up||0)*14+(y.max>10?120:0)));return R[0]}
