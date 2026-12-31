@@ -115,3 +115,6 @@ body[data-sens=ok] .me i{color:#0a9a4b}body[data-sens=cote] .me i{color:#e07800}
 @media (prefers-reduced-motion:reduce){#dir.flash{animation:none}}
 .mk.multi{width:auto;min-width:34px;height:32px;padding:0 10px;border-radius:16px;transform:none;white-space:nowrap}.mk.multi span{transform:none}.mk.multi.cur{width:auto;height:40px;border-radius:20px;font-size:16px}
 #nn{margin-bottom:0}
+
+.fi{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}#view .leg .fi,#view summary .fi{width:64px;height:64px;aspect-ratio:1;flex:none}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plat{background:var(--card);border-radius:22px;padding:8px 8px 14px;box-shadow:var(--sh)}.plat p{margin:8px 6px 0;line-height:1.3}.plat p+p{margin-top:4px}
